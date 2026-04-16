@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Games Playstore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <button class="upload-button" id="openUploadModal" type="button">Upload</button>
+      <label class="search-shell" for="searchInput">
+        <span class="search-icon" aria-hidden="true">Search</span>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="Search games"
+          autocomplete="off"
+        >
+      </label>
+      <div class="topbar-spacer" aria-hidden="true"></div>
+    </header>
+
+    <main class="content">
+      <section class="hero">
+        <p class="eyebrow">Arcade Vault</p>
+        <h1>Discover and share game builds in one bright little playstore.</h1>
+        <p class="hero-copy">Upload a game card with a title, description, cover image, and ZIP package. Every uploaded game is saved on the server so your friends can see it too.</p>
+      </section>
+
+      <section class="server-status hidden" id="serverStatus" aria-live="polite"></section>
+
+      <section class="games-section">
+        <div class="section-heading">
+          <h2>Games</h2>
+          <p id="resultsText">0 games available</p>
+        </div>
+        <div class="games-grid" id="gamesGrid"></div>
+        <div class="empty-state" id="emptyState">
+          <h3>No games yet</h3>
+          <p>Use the Upload button to add your first game to the store.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="uploadModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="upload"></div>
+    <section class="modal-panel upload-panel" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+      <button class="modal-close" type="button" data-close="upload" aria-label="Close upload form">x</button>
+      <h2 id="uploadTitle">Upload a game</h2>
+      <form id="uploadForm" class="upload-form">
+        <label class="field">
+          <span>Name</span>
+          <input id="gameName" name="gameName" type="text" placeholder="Enter game name" required>
+        </label>
+
+        <label class="field">
+          <span>Description</span>
+          <textarea id="gameDescription" name="gameDescription" rows="5" placeholder="Write a short description" required></textarea>
+        </label>
+
+        <div class="field">
+          <span>Display image</span>
+          <div class="dropzone" id="imageDropzone" tabindex="0">
+            <input id="gameImage" name="gameImage" type="file" accept="image/*" hidden required>
+            <div class="dropzone-content">
+              <p class="dropzone-title">Drag and drop an image here</p>
+              <p class="dropzone-subtitle">or click to browse</p>
+            </div>
+            <img id="imagePreview" class="image-preview hidden" alt="Selected game preview">
+          </div>
+        </div>
+
+        <label class="field">
+          <span>ZIP file</span>
+          <input id="gameZip" name="gameZip" type="file" accept=".zip,application/zip,application/x-zip-compressed" required>
+        </label>
+
+        <button class="submit-button" type="submit">Add to store</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal hidden" id="detailsModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="details"></div>
+    <section class="modal-panel details-panel" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+      <button class="modal-close" type="button" data-close="details" aria-label="Close game details">x</button>
+      <div class="details-layout">
+        <img id="detailsImage" class="details-image" alt="">
+        <div class="details-copy">
+          <h2 id="detailsTitle"></h2>
+          <p id="detailsDescription"></p>
+          <button class="download-button" id="downloadButton" type="button">Download ZIP</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <template id="gameCardTemplate">
+    <article class="game-card">
+      <button class="game-card-button" type="button">
+        <img class="game-card-image" alt="">
+        <span class="game-card-name"></span>
+      </button>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
